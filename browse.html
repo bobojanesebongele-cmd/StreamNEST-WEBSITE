@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Movies</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="browse-page">
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">
+                    Stream<span>NEST</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#nav"
+                    aria-controls="nav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="nav">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="browse.html">Browse</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="mylist.html">
+                                My List (<span class="myListCount">0</span>)
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                    </ul>
+
+                    <a href="signin.html" class="btn btn-light">Sign In</a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="container my-5">
+
+        <section class="browse-heading">
+
+            <h1>Explore Movies & Series</h1>
+
+            <p>
+                Discover exciting action, crime and thriller movies
+                and series on StreamNEST.
+            </p>
+
+        </section>
+
+        <section class="search-section mb-5">
+
+            <div class="row g-3">
+
+                <div class="col-md-8">
+
+                    <input type="text"
+                        id="movieSearch"
+                        class="form-control"
+                        placeholder="Search movies or series..."
+                        aria-label="Search movies or series">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <select id="genreFilter"
+                        class="form-select"
+                        aria-label="Filter movies by genre">
+
+                        <option value="all">All Genres</option>
+                        <option value="action">Action</option>
+                        <option value="crime">Crime</option>
+                        <option value="thriller">Thriller</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="browse-information mb-4">
+
+            <h3>Our Collection</h3>
+
+            <p id="movieCount">Showing 12 titles</p>
+
+        </div>
+
+        <section>
+
+            <div class="row g-4" id="movieContainer">
+
+            </div>
+
+            <div id="noMovies" class="alert alert-warning text-center"
+                style="display:none;">
+
+                No movies found. Try another search.
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>@2026 StreamNEST.</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        let movies = [
+
+            {
+                id: 1,
+                title: "Extraction",
+                image: "4.jpg",
+                description: "A fearless black-market mercenary takes on a dangerous mission to rescue the kidnapped son of an international crime lord.",
+                year: 2020,
+                genre: "Action / Thriller",
+                type: "Movie",
+                rating: "6.8/10"
+            },
+
+            {
+                id: 2,
+                title: "The Night Agent",
+                image: "5.jpg",
+                description: "An FBI agent working in the White House becomes involved in a dangerous conspiracy after answering an emergency phone call.",
+                year: 2023,
+                genre: "Action / Thriller / Crime",
+                type: "Series",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 3,
+                title: "John Wick",
+                image: "6.jpg",
+                description: "A retired hitman returns to the criminal underworld after a group of gangsters attacks his home.",
+                year: 2014,
+                genre: "Action / Crime / Thriller",
+                type: "Movie",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 4,
+                title: "The Equalizer",
+                image: "7.jpg",
+                description: "A former intelligence officer uses his special skills to protect innocent people from dangerous criminals.",
+                year: 2014,
+                genre: "Action / Crime / Thriller",
+                type: "Movie",
+                rating: "7.3/10"
+            },
+
+            {
+                id: 5,
+                title: "Nobody",
+                image: "8.jpg",
+                description: "A quiet family man reveals his dangerous past when criminals break into his home.",
+                year: 2021,
+                genre: "Action / Crime / Thriller",
+                type: "Movie",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 6,
+                title: "The Gray Man",
+                image: "9.jpg",
+                description: "A skilled CIA operative becomes the target of a dangerous international assassin.",
+                year: 2022,
+                genre: "Action / Thriller",
+                type: "Movie",
+                rating: "6.5/10"
+            },
+
+            {
+                id: 7,
+                title: "The Blacklist",
+                image: "10.jpg",
+                description: "A former criminal mastermind works with the FBI to capture dangerous criminals.",
+                year: 2013,
+                genre: "Crime / Thriller",
+                type: "Series",
+                rating: "7.9/10"
+            },
+
+            {
+                id: 8,
+                title: "Money Heist",
+                image: "11.jpg",
+                description: "A mysterious criminal mastermind recruits a team of robbers to carry out carefully planned heists.",
+                year: 2017,
+                genre: "Crime / Thriller",
+                type: "Series",
+                rating: "8.2/10"
+            },
+
+            {
+                id: 9,
+                title: "Reacher",
+                image: "12.jpg",
+                description: "A former military police investigator becomes involved in dangerous criminal investigations.",
+                year: 2022,
+                genre: "Action / Crime / Thriller",
+                type: "Series",
+                rating: "8.0/10"
+            },
+
+            {
+                id: 10,
+                title: "Lupin",
+                image: "13.jpg",
+                description: "A clever professional thief uses disguises and intelligence to expose powerful criminals.",
+                year: 2021,
+                genre: "Crime / Thriller",
+                type: "Series",
+                rating: "7.5/10"
+            },
+
+            {
+                id: 11,
+                title: "Prisoners",
+                image: "14.jpg",
+                description: "When two young girls disappear, a desperate father takes matters into his own hands.",
+                year: 2013,
+                genre: "Crime / Thriller",
+                type: "Movie",
+                rating: "8.2/10"
+            },
+
+            {
+                id: 12,
+                title: "The Accountant",
+                image: "15.jpg",
+                description: "A mysterious accountant with extraordinary abilities works for dangerous criminal organisations.",
+                year: 2016,
+                genre: "Action / Crime / Thriller",
+                type: "Movie",
+                rating: "7.3/10"
+            }
+
+        ];
+
+
+        function displayMovies(movieList) {
+
+            let container = document.getElementById("movieContainer");
+
+            let noMovies = document.getElementById("noMovies");
+
+            let movieCount = document.getElementById("movieCount");
+
+            container.innerHTML = "";
+
+            movieCount.textContent =
+                "Showing " + movieList.length + " titles";
+
+            if (movieList.length === 0) {
+
+                noMovies.style.display = "block";
+
+                return;
+
+            } else {
+
+                noMovies.style.display = "none";
+
+            }
+
+            movieList.forEach(function(movie) {
+
+                let movieCard = document.createElement("div");
+
+                movieCard.className = "col-6 col-md-4 col-lg-3";
+
+                movieCard.innerHTML = `
+
+                    <div class="movie-card">
+
+                        <img src="${movie.image}"
+                            alt="${movie.title} poster"
+                            class="movie-card-image"
+                            onerror="this.style.display='none'">
+
+                        <div class="movie-card-content">
+
+                            <h5>${movie.title}</h5>
+
+                            <p class="movie-card-genre">
+                                ${movie.genre}
+                            </p>
+
+                            <p>
+                                ${movie.year} | ${movie.type}
+                            </p>
+
+                            <p class="movie-rating">
+                                ⭐ ${movie.rating}
+                            </p>
+
+                            <p class="movie-description">
+                                ${movie.description}
+                            </p>
+
+                            <a href="details.html?id=${movie.id}"
+                                class="btn btn-danger w-100 mb-2">
+
+                                View Details
+
+                            </a>
+
+                            <button onclick="addToMyList(${movie.id})"
+                                class="btn btn-primary w-100">
+
+                                + Add to My List
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                container.appendChild(movieCard);
+
+            });
+
+        }
+
+        function filterMovies() {
+
+            let searchValue =
+                document.getElementById("movieSearch").value.toLowerCase().trim();
+
+            let selectedGenre =
+                document.getElementById("genreFilter").value.toLowerCase();
+
+            let filteredMovies = movies.filter(function(movie) {
+
+                let matchesSearch =
+                    movie.title.toLowerCase().includes(searchValue) ||
+                    movie.genre.toLowerCase().includes(searchValue) ||
+                    movie.description.toLowerCase().includes(searchValue) ||
+                    movie.type.toLowerCase().includes(searchValue);
+
+                let matchesGenre =
+                    selectedGenre === "all" ||
+                    movie.genre.toLowerCase().includes(selectedGenre);
+
+                return matchesSearch && matchesGenre;
+
+            });
+
+            displayMovies(filteredMovies);
+
+        }
+
+        function getMyList() {
+
+            try {
+
+                let myList = JSON.parse(localStorage.getItem("myList"));
+
+                if (Array.isArray(myList)) {
+
+                    return myList;
+
+                }
+
+                return [];
+
+            } catch(error) {
+
+                return [];
+
+            }
+
+        }
+
+        function addToMyList(movieId) {
+
+            let myList = getMyList();
+
+            let selectedMovie = movies.find(function(movie) {
+
+                return movie.id === movieId;
+
+            });
+
+            if (!selectedMovie) {
+
+                return;
+
+            }
+
+            let alreadyAdded = myList.some(function(movie) {
+
+                return movie.id === movieId;
+
+            });
+
+            if (alreadyAdded) {
+
+                alert("This movie is already in your list!");
+
+            } else {
+
+                myList.push(selectedMovie);
+
+                localStorage.setItem("myList", JSON.stringify(myList));
+
+                alert("Movie added to your list!");
+
+            }
+
+            updateMyListCount();
+
+        }
+
+
+        function updateMyListCount() {
+
+            let myList = getMyList();
+
+            let countElements =
+                document.querySelectorAll(".myListCount");
+
+            countElements.forEach(function(element) {
+
+                element.textContent = myList.length;
+
+            });
+
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            displayMovies(movies);
+
+            updateMyListCount();
+
+            document.getElementById("movieSearch")
+                .addEventListener("input", filterMovies);
+
+            document.getElementById("genreFilter")
+                .addEventListener("change", filterMovies);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

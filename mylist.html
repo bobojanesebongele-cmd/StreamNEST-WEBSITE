@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StreamNEST - My List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mylist-page">
+
+<header>
+    <nav class="navbar navbar-expand-lg ">
+
+        <div class="container">
+
+            <a class="navbar-brand text-danger fw-bold" href="index.html">
+                Stream<span>NEST</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="browse.html">Browse</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="mylist.html" aria-current="page">
+                            My List (<span class="myListCount">0</span>)
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="signin.html">Sign In</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+    <main>
+
+        <section class="container my-5">
+
+            <div class="mylist-heading">
+
+                <h1>My List</h1>
+
+                <p>
+                    Your favourite movies and series, all in one place.
+                </p>
+
+            </div>
+
+            <div class="list-information">
+
+                <h5>
+                    Saved Movies:
+                    <span id="movieCount">0</span>
+                </h5>
+
+            </div>
+
+            <div class="row g-4" id="myListContainer"></div>
+
+            <div id="emptyMessage" class="empty-message text-center">
+
+                <h3>Your list is empty!</h3>
+
+                <p>
+                    You have not added any movies or series yet.
+                </p>
+
+                <a href="browse.html" class="btn btn-danger">
+                    Explore Movies
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>@2026 StreamNEST.</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        function getMyList() {
+
+            try {
+
+                let myList = JSON.parse(localStorage.getItem("myList"));
+
+                return Array.isArray(myList) ? myList : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+        function updateMyListCount() {
+
+            let myList = getMyList();
+
+            let countElements = document.querySelectorAll(".myListCount");
+
+            countElements.forEach(function(element) {
+
+                element.textContent = myList.length;
+
+            });
+
+        }
+
+        function displayMyList() {
+
+            let myList = getMyList();
+
+            let container = document.getElementById("myListContainer");
+
+            let emptyMessage = document.getElementById("emptyMessage");
+
+            let movieCount = document.getElementById("movieCount");
+
+            movieCount.textContent = myList.length;
+
+            container.innerHTML = "";
+
+            updateMyListCount();
+
+            if (myList.length === 0) {
+
+                emptyMessage.style.display = "block";
+
+                return;
+
+            } else {
+
+                emptyMessage.style.display = "none";
+
+            }
+
+            myList.forEach(function(movie) {
+
+                let movieCard = document.createElement("div");
+
+                movieCard.className = "col-lg-3 col-md-4 col-sm-6";
+
+                let card = document.createElement("div");
+                card.className = "mylist-card";
+
+                let image = document.createElement("img");
+                image.src = movie.image || "";
+                image.alt = (movie.title || "Movie") + " poster";
+                image.className = "mylist-image";
+
+                image.onerror = function() {
+                    this.style.display = "none";
+                };
+
+                let content = document.createElement("div");
+                content.className = "mylist-card-content";
+
+                let title = document.createElement("h5");
+                title.textContent = movie.title || "Untitled";
+
+                let year = document.createElement("p");
+                year.textContent = movie.year || "";
+
+                let genre = document.createElement("p");
+                genre.textContent = movie.genre || "";
+
+                let detailsLink = document.createElement("a");
+                detailsLink.href = "details.html?id=" + encodeURIComponent(movie.id);
+                detailsLink.className = "btn btn-outline-light btn-sm";
+                detailsLink.textContent = "View Details";
+
+                let removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "btn btn-danger btn-sm";
+                removeButton.textContent = "Remove";
+
+                removeButton.addEventListener("click", function() {
+                    removeMovie(movie.id);
+                });
+
+                content.appendChild(title);
+                content.appendChild(year);
+                content.appendChild(genre);
+                content.appendChild(detailsLink);
+                content.appendChild(removeButton);
+
+                card.appendChild(image);
+                card.appendChild(content);
+
+                movieCard.appendChild(card);
+
+                container.appendChild(movieCard);
+
+            });
+
+        }
+
+        function removeMovie(movieId) {
+
+            let myList = getMyList();
+
+            myList = myList.filter(function(movie) {
+
+                return Number(movie.id) !== Number(movieId);
+
+            });
+
+            try {
+
+                localStorage.setItem("myList", JSON.stringify(myList));
+
+                displayMyList();
+
+            } catch (error) {
+
+                alert("Unable to update your list. Please check your browser storage.");
+
+            }
+
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            displayMyList();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

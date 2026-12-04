@@ -1,0 +1,1017 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    color: black;
+    line-height: 1.6;
+}
+
+header {
+    background-color: blue;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+    color: white;
+    font-size: 28px;
+}
+
+header nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: lightgray;
+    color: darkgray;
+    border-radius: 6px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+header nav a:hover {
+    background-color: red;
+    color: white;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: darkgray !important;
+}
+
+.navbar-brand span {
+    color: red;
+}
+
+.browse-page {
+    background-color: whitesmoke;
+    color: darkgray;
+    min-height: 100vh;
+}
+
+.browse-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.browse-heading h1 {
+    color: red;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.browse-heading p {
+    color: darkgray;
+    font-size: 17px;
+}
+
+.search-section .form-control,
+.search-section .form-select {
+    padding: 13px;
+    background-color: white;
+    color: darkgray;
+    border: 1px solid lightgray;
+}
+
+.search-section .form-control::placeholder {
+    color: gray;
+}
+
+.search-section .form-select option {
+    background-color: white;
+    color: darkgray;
+}
+
+.browse-information {
+    border-bottom: 1px solid lightgray;
+    padding-bottom: 15px;
+}
+
+.browse-information h3 {
+    color: red;
+    font-weight: bold;
+}
+
+.browse-information p {
+    color: darkgray;
+}
+
+.movie-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+}
+
+.movie-card-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card-content {
+    padding: 15px;
+}
+
+.movie-card-content h5 {
+    color: darkgray;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.movie-card-content p {
+    color: darkgray;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.movie-card-genre {
+    color: red !important;
+}
+
+.movie-card-content .movie-rating {
+    color: darkgoldenrod;
+    font-weight: bold;
+}
+
+.movie-card-content .btn {
+    margin-top: 8px;
+}
+
+.details-page {
+    background-color: whitesmoke;
+    color: darkgray;
+    min-height: 100vh;
+}
+
+.details-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.movie-label {
+    color: red;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.details-card h1 {
+    color: darkgray;
+    font-size: 38px;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.movie-description {
+    color: darkgray;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.movie-information {
+    border-top: 1px solid lightgray;
+    border-bottom: 1px solid lightgray;
+    padding: 15px 0;
+}
+
+.movie-information p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: darkgray;
+}
+
+.movie-information strong {
+    color: red;
+}
+
+.movie-buttons {
+    margin-top: 25px;
+}
+
+.movie-buttons .btn {
+    padding: 12px 22px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.movie-buttons .btn:hover {
+    transform: translateY(-3px);
+}
+
+#message {
+    color: darkgoldenrod;
+    font-weight: bold;
+}
+
+.movie-gallery h2 {
+    color: red;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.movie-gallery p {
+    color: darkgray;
+    margin-bottom: 25px;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-image:hover {
+    transform: scale(1.04);
+}
+
+.details-page footer {
+    background-color: white;
+    color: darkgray;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 1px solid lightgray;
+}
+
+.details-page footer p {
+    margin: 0;
+}
+
+.list-information {
+    border-bottom: 1px solid lightgray;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.list-information h5 {
+    color: darkgray;
+}
+
+.list-information span {
+    color: red;
+}
+
+.mylist-page {
+    background-color: white;
+    color: black;
+    min-height: 100vh;
+}
+
+.mylist-card {
+    background-color: blue;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.mylist-card:hover {
+    transform: translateY(-5px);
+}
+
+.mylist-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.mylist-card-content {
+    padding: 15px;
+}
+
+.mylist-card-content h5 {
+    color: black;
+    font-weight: bold;
+}
+
+.mylist-card-content p {
+    color: black;
+    font-size: 14px;
+}
+
+.mylist-card-content .btn {
+    margin: 5px 3px 5px 0;
+}
+
+.empty-message {
+    display: none;
+    background-color: white;
+    padding: 50px 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.empty-message h3 {
+    color: red;
+    margin-bottom: 15px;
+}
+
+.empty-message p {
+    color: darkgray;
+}
+
+.index-page {
+    background-color:whitesmoke;
+    color: black;
+    min-height: 100vh;
+}
+
+.index-page .home-hero {
+    background-size: cover;
+    background-position: center;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 80px 20px;
+}
+
+.index-page .hero-content {
+    max-width: 650px;
+}
+
+.index-page .hero-label {
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.index-page .hero-content h1 {
+    color: black;
+    font-size: 50px;
+    font-weight: bold;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.index-page .hero-content p {
+    color: black;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.index-page .hero-content .btn {
+    margin-right: 10px;
+    margin-bottom: 10px;
+    padding: 12px 25px;
+}
+
+.index-page .home-welcome {
+    padding-top: 70px;
+    padding-bottom: 50px;
+}
+
+.index-page .home-welcome h2 {
+    color: black;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.index-page .home-welcome p {
+    color: black;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.index-page .featured-section {
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+.index-page .home-section-title {
+    color: black;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    border-bottom: 2px solid lightgray;
+    padding-bottom: 15px;
+}
+
+.index-page .featured-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.index-page .featured-label {
+    color: black;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.index-page .featured-section h2 {
+    color: black;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.index-page .featured-description {
+    color: black;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.index-page .featured-section p {
+    color: black;
+}
+
+.index-page .featured-section strong {
+    color: black;
+}
+
+.index-page .popular-section {
+    padding-top: 30px;
+    padding-bottom: 80px;
+}
+
+.index-page .home-movie-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.index-page .home-movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.index-page .home-movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.index-page .home-movie-info {
+    padding: 15px;
+}
+
+.index-page .home-movie-info h5 {
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.index-page .home-movie-info p {
+    color:black;
+    font-size: 13px;
+}
+
+.index-page .btn-danger {
+    background-color: red;
+    border-color: white;
+}
+
+.index-page .btn-danger:hover {
+    background-color: blue;
+    border-color: white;
+}
+
+.about-page {
+    background-color: whitesmoke;
+    color: black;
+    min-height: 100vh;
+}
+
+.about-page .about-hero {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)),
+        url("4.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about-page .about-hero h1 {
+    color:white ;
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.about-page .about-hero p {
+    color:white ;
+    font-size: 20px;
+}
+
+.about-page .about-content {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.about-page .about-content h2,
+.about-page .mission-section h2,
+.about-page .features-section h2,
+.about-page .about-cta h2 {
+    color: black;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.about-page .about-content p {
+    color: black;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.about-page .about-image {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.about-page .mission-section {
+    background-color: gray;
+    max-width: 100%;
+    padding: 55px 12%;
+    border-radius: 10px;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-page .mission-section p {
+    color:black;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.about-page .features-section {
+    padding-top: 20px;
+    padding-bottom: 60px;
+}
+
+.about-page .about-feature-card {
+    background-color: blue;
+    padding: 35px 25px;
+    border-radius: 10px;
+    height: 100%;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid :black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.about-page .about-feature-card:hover {
+    transform: translateY(-8px);
+    border-color: white;
+}
+
+.about-page .about-feature-card h3 {
+    color: black;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.about-page .about-feature-card p {
+    color: black;
+    line-height: 1.7;
+}
+
+.about-page .about-cta {
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+.about-page .about-cta p {
+    color: black;
+    margin-bottom: 25px;
+}
+
+.about-page .about-cta .btn {
+    background-color: black;
+    border: none;
+    padding: 13px 30px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.about-page .about-cta .btn:hover {
+    background-color: blue;
+}
+
+.signin-page {
+    background-color: whitesmoke;
+    color:black;
+    min-height: 100vh;
+}
+
+.signin-page .signin-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+        url("4.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.signin-page .signin-box {
+    background-color: rgba(255, 255, 255, 0.97);
+    color: black;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.signin-page .signin-box h1 {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.signin-page .signin-subtitle {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.signin-page .form-label {
+    color: #222;
+    font-weight: bold;
+}
+
+.signin-page .form-control {
+    background-color: white;
+    border: 1px solid #ccc;
+    color: #222;
+    padding: 12px;
+}
+
+.signin-page .form-control::placeholder {
+    color: #888;
+}
+
+.signin-page .form-control:focus {
+    background-color: white;
+    color: #222;
+    border-color: #e50914;
+    box-shadow: 0 0 5px rgba(229,9,20,0.3);
+}
+
+.signin-page .form-check-label {
+    color: #555;
+}
+
+.signin-page .form-check-input:checked {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+
+.signin-page .signin-button {
+    width: 100%;
+    background-color: #e50914;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.signin-page .signin-button:hover {
+    background-color: #b20710;
+    color: white;
+}
+
+.signin-page #signinMessage {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.signin-page .signin-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.signin-page .signin-footer p {
+    color: #666;
+}
+
+.signin-page .signin-footer a {
+    color: #e50914;
+    text-decoration: none;
+}
+
+.signin-page .signin-footer a:hover {
+    text-decoration: underline;
+}
+
+.signin-page .demo-notice {
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.contact-page {
+    background-color: #f5f5f5;
+    color: #222;
+    min-height: 100vh;
+}
+
+.contact-page .contact-hero {
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+        url("4.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contact-page .contact-hero h1 {
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.contact-page .contact-hero p {
+    color: white;
+    font-size: 19px;
+}
+
+.contact-page .contact-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.contact-page .contact-information {
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px;
+    height: 100%;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-page .contact-information h2 {
+    color: #e50914;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.contact-page .contact-information > p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.contact-page .contact-item {
+    margin-top: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.contact-page .contact-item h4 {
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.contact-page .contact-item p {
+    color: #666;
+}
+
+.contact-page .contact-form-box {
+    background-color: white;
+    padding: 35px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contact-page .contact-form-box h2 {
+    color: #e50914;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.contact-page .form-label {
+    color: #222;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.contact-page .form-control {
+    background-color: white;
+    color: #222;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.contact-page .form-control::placeholder {
+    color: #888;
+}
+
+.contact-page .form-control:focus {
+    background-color: white;
+    color: #222;
+    border-color: #e50914;
+    box-shadow: 0 0 6px rgba(229,9,20,0.3);
+}
+
+.contact-page .contact-button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.contact-page .contact-button:hover {
+    background-color: #b20710;
+    color: white;
+}
+
+.contact-page #contactMessage {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+footer {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    border-top: 1px solid ;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px;
+    }
+
+    .index-page .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .browse-heading h1 {
+        font-size: 30px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .movie-poster {
+        height: 350px;
+    }
+
+    .details-card h1 {
+        font-size: 30px;
+    }
+
+    .about-page .about-hero h1,
+    .contact-page .contact-hero h1 {
+        font-size: 35px;
+    }
+
+    .about-page .mission-section {
+        padding: 35px 20px;
+    }
+
+    .signin-page .signin-box {
+        padding: 25px;
+    }
+
+    .contact-page .contact-information,
+    .contact-page .contact-form-box {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    .index-page .home-hero {
+        min-height: 400px;
+        padding: 50px 15px;
+    }
+
+    .index-page .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .index-page .hero-content p {
+        font-size: 16px;
+    }
+
+    .movie-card-image {
+        height: 220px;
+    }
+
+    .mylist-image {
+        height: 250px;
+    }
+
+    .movie-poster {
+        height: 300px;
+    }
+
+    .gallery-image {
+        height: 220px;
+    }
+
+    .details-card h1 {
+        font-size: 26px;
+    }
+
+    .about-page .about-hero h1,
+    .contact-page .contact-hero h1 {
+        font-size: 30px;
+    }
+
+    .about-page .about-hero p,
+    .contact-page .contact-hero p {
+        font-size: 16px;
+    }
+
+    .signin-page .signin-box {
+        padding: 20px;
+    }
+}

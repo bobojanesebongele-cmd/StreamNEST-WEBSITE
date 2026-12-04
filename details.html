@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StreamNEST - Details</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="details-page">
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+
+            <div class="container">
+
+                <a class="navbar-brand text-danger fw-bold" href="index.html">
+                    Stream<span>NEST</span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu" aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="browse.html">Browse</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="mylist.html">
+                                My List (<span class="myListCount">0</span>)
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="signin.html">Sign In</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <div class="container mt-4">
+
+            <a href="browse.html" class="btn btn-outline-light">
+                &larr; Back to Browse
+            </a>
+
+        </div>
+
+        <section class="container my-5">
+
+            <div id="loading" class="text-center">
+
+                <h3>Loading movie details...</h3>
+
+            </div>
+
+            <div id="detailCard" class="details-card row g-4" style="display:none;">
+
+                <div class="col-md-5">
+
+                    <img id="movieImage"
+                        src="4.jpg"
+                        alt="Movie poster"
+                        class="movie-poster">
+
+                </div>
+
+                <div class="col-md-7">
+
+                    <p class="movie-label">STREAMNEST ORIGINAL COLLECTION</p>
+
+                    <h1 id="movieTitle"></h1>
+
+                    <p id="movieDescription" class="movie-description"></p>
+
+                    <div class="movie-information">
+
+                        <p>
+                            <strong>Year:</strong>
+                            <span id="movieYear"></span>
+                        </p>
+
+                        <p>
+                            <strong>Genre:</strong>
+                            <span id="movieGenre"></span>
+                        </p>
+
+                        <p>
+                            <strong>Rating:</strong>
+                            <span id="movieRating"></span>
+                        </p>
+
+                    </div>
+
+                    <div class="movie-buttons">
+
+                        <a id="trailerButton"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-danger">
+
+                            Watch Trailer
+
+                        </a>
+
+                        <button type="button" onclick="addToMyList()" class="btn btn-outline-light">
+                            + Add to My List
+                        </button>
+
+                    </div>
+
+                    <p id="message" class="mt-3" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="container movie-gallery my-5">
+
+            <h2>Movie Gallery</h2>
+
+            <p>Explore more exciting moments from our movie collection.</p>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <img src="1.jpg"
+                        alt="Movie gallery image 1"
+                        class="gallery-image">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <img src="2.jpg"
+                        alt="Movie gallery image 2"
+                        class="gallery-image">
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <img src="3.jpg"
+                        alt="Movie gallery image 3"
+                        class="gallery-image">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>© 2026 StreamNEST.</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const movies = [
+
+            {
+                id: 1,
+                title: "Extraction",
+                image: "4.jpg",
+                description: "A fearless black-market mercenary takes on a dangerous mission to rescue the kidnapped son of an international crime lord. He must fight his way through dangerous enemies to complete the mission.",
+                year: 2020,
+                genre: "Action / Thriller",
+                rating: "6.8/10"
+            },
+
+            {
+                id: 2,
+                title: "The Night Agent",
+                image: "5.jpg",
+                description: "An FBI agent working in the White House becomes involved in a dangerous conspiracy after answering an emergency phone call. He must protect a witness while uncovering the truth.",
+                year: 2023,
+                genre: "Action / Thriller / Crime",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 3,
+                title: "John Wick",
+                image: "6.jpg",
+                description: "A retired hitman returns to the criminal underworld after a group of gangsters attacks his home and steals something precious to him.",
+                year: 2014,
+                genre: "Action / Crime / Thriller",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 4,
+                title: "The Equalizer",
+                image: "7.jpg",
+                description: "A former intelligence officer uses his special skills to protect innocent people from dangerous criminals.",
+                year: 2014,
+                genre: "Action / Crime / Thriller",
+                rating: "7.3/10"
+            },
+
+            {
+                id: 5,
+                title: "Nobody",
+                image: "8.jpg",
+                description: "A quiet family man reveals his dangerous past when criminals break into his home, putting his family at risk.",
+                year: 2021,
+                genre: "Action / Crime / Thriller",
+                rating: "7.4/10"
+            },
+
+            {
+                id: 6,
+                title: "The Gray Man",
+                image: "9.jpg",
+                description: "A skilled CIA operative becomes the target of a dangerous international assassin after discovering secret information.",
+                year: 2022,
+                genre: "Action / Thriller",
+                rating: "6.5/10"
+            },
+
+            {
+                id: 7,
+                title: "The Blacklist",
+                image: "10.jpg",
+                description: "A former criminal mastermind works with the FBI to capture dangerous criminals while hiding secrets of his own.",
+                year: 2013,
+                genre: "Crime / Thriller",
+                rating: "7.9/10"
+            },
+
+            {
+                id: 8,
+                title: "Money Heist",
+                image: "11.jpg",
+                description: "A mysterious criminal mastermind recruits a team of robbers to carry out carefully planned heists.",
+                year: 2017,
+                genre: "Crime / Thriller",
+                rating: "8.2/10"
+            },
+
+            {
+                id: 9,
+                title: "Reacher",
+                image: "12.jpg",
+                description: "A former military police investigator travels across America and becomes involved in dangerous criminal investigations.",
+                year: 2022,
+                genre: "Action / Crime / Thriller",
+                rating: "8.0/10"
+            },
+
+            {
+                id: 10,
+                title: "Lupin",
+                image: "13.jpg",
+                description: "A clever professional thief uses disguises and intelligence to expose powerful criminals and seek justice for his father.",
+                year: 2021,
+                genre: "Crime / Thriller",
+                rating: "7.5/10"
+            },
+
+            {
+                id: 11,
+                title: "Prisoners",
+                image: "14.jpg",
+                description: "When two young girls disappear, a desperate father takes matters into his own hands while a detective investigates the case.",
+                year: 2013,
+                genre: "Crime / Thriller",
+                rating: "8.2/10"
+            },
+
+            {
+                id: 12,
+                title: "The Accountant",
+                image: "15.jpg",
+                description: "A mysterious accountant with extraordinary abilities works for dangerous criminal organisations while hiding his true identity.",
+                year: 2016,
+                genre: "Action / Crime / Thriller",
+                rating: "7.3/10"
+            }
+
+        ];
+
+        let currentMovie = null;
+
+        function getMyList() {
+
+            try {
+
+                let myList = JSON.parse(localStorage.getItem("myList"));
+
+                return Array.isArray(myList) ? myList : [];
+
+            }
+            catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+        function loadDetails() {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const movieId = parseInt(params.get("id"), 10);
+
+            currentMovie = movies.find(function(movie) {
+                return movie.id === movieId;
+            });
+
+            if (!currentMovie) {
+
+                document.getElementById("loading").innerHTML =
+                    "<h3>Movie not found. Please return to Browse.</h3>";
+
+                return;
+
+            }
+
+            document.getElementById("movieTitle").textContent =
+                currentMovie.title;
+
+            document.getElementById("movieDescription").textContent =
+                currentMovie.description;
+
+            document.getElementById("movieYear").textContent =
+                currentMovie.year;
+
+            document.getElementById("movieGenre").textContent =
+                currentMovie.genre;
+
+            document.getElementById("movieRating").textContent =
+                currentMovie.rating;
+
+            document.getElementById("movieImage").src =
+                currentMovie.image;
+
+            document.getElementById("movieImage").alt =
+                currentMovie.title + " poster";
+
+            document.getElementById("movieImage").onerror = function() {
+                this.alt = "Poster image unavailable";
+            };
+
+            document.getElementById("trailerButton").href =
+                "https://www.youtube.com/results?search_query=" +
+                encodeURIComponent(currentMovie.title + " official trailer");
+
+            document.getElementById("loading").style.display = "none";
+
+            document.getElementById("detailCard").style.display = "flex";
+
+        }
+
+        function addToMyList() {
+
+            if (!currentMovie) {
+                return;
+            }
+
+            let myList = getMyList();
+
+            const alreadyAdded = myList.some(function(movie) {
+                return Number(movie.id) === currentMovie.id;
+            });
+
+            if (alreadyAdded) {
+
+                document.getElementById("message").textContent =
+                    "This movie is already in your list!";
+
+            } else {
+
+                myList.push(currentMovie);
+
+                try {
+
+                    localStorage.setItem("myList", JSON.stringify(myList));
+
+                    document.getElementById("message").textContent =
+                        "Movie successfully added to My List!";
+
+                }
+                catch (error) {
+
+                    document.getElementById("message").textContent =
+                        "Unable to save this movie. Please check your browser storage.";
+
+                }
+
+            }
+
+            updateMyListCount();
+
+        }
+
+        function updateMyListCount() {
+
+            let myList = getMyList();
+
+            const counters = document.querySelectorAll(".myListCount");
+
+            counters.forEach(function(counter) {
+
+                counter.textContent = myList.length;
+
+            });
+
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            loadDetails();
+
+            updateMyListCount();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
